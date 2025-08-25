@@ -4,19 +4,27 @@ import java.time.LocalDate;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name="TAREFA")
 
 public class Tarefa extends AbstractEntity<Long> {
 	
+	@NotBlank(message = "O nome da tarefa é obrigatória!")
+	@Size(min=2, max=60, message = "O Nome deve conter no minimo {min} caracteres" )
 	@Column(name="nome", nullable = false, unique= true, length=60)
 	private String nome;
 	
+	@NotNull(message = "O campo data é obrigatório")
 	@Column(name="data_entrega", nullable = false, columnDefinition="DATE")
 	@DateTimeFormat(iso= DateTimeFormat.ISO.DATE)
 	private LocalDate dataEntrega;
 	
+	@NotBlank(message = "O nome do responsável é obrigatório!")
+	@Size(min=2, max=60, message = "O Nome deve conter no minimo {min} caracteres" )
 	@Column(name="responsavel", nullable = false, length=60)
 	private String responsavel;
 

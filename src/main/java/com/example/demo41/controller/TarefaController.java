@@ -3,12 +3,17 @@ package com.example.demo41.controller;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
 import com.example.demo41.entity.Tarefa;
 import com.example.demo41.service.TarefaService;
+
+import jakarta.validation.Valid;
 
 @Controller
 @RequestMapping("/tarefas")
@@ -18,15 +23,17 @@ public class TarefaController {
 	private TarefaService service;
 	
 	@GetMapping("/cadastro")
-	public String cadastro(Tarefa tarefa) {
+	public String cadastro( Tarefa tarefa) {
 		return "/tarefa/cadastro";
 	}
 	
 	@PostMapping("/salvar")
-	public String salvar(Tarefa tarefa) {
+	public String salvar(@Valid Tarefa tarefa, BindingResult result, RedirectAttributes attr) {
+		if(result.hasErrors()) {
+			return "/tarefa/cadastro";
+		}
 		service.salvar(tarefa);
-	
-		
+		attr.addFlashAttribute("success","Tarefa salva com sucesso");
 		return "redirect:/tarefas/lista";
 		
 	}
@@ -41,9 +48,14 @@ public class TarefaController {
 	// editar e excluir
 
 			@PostMapping("/editar")
-			public String editar(Tarefa tarefa) {
+			public String editar(@Valid Tarefa tarefa, BindingResult result, RedirectAttributes attr ) {
+				if(result.hasErrors()) {
+					return "/tarefa/cadastro";
+				}
 				service.editar(tarefa);
-				return "redirect:/tarefas/lista";
+				attr.addFlashAttribute("success","Tarefa alterada com sucesso");
+				return "redirect:/tarefas/cadastro";
+				
 				
 			}
 
@@ -51,7 +63,9 @@ public class TarefaController {
 			public String excluir(@PathVariable("id") Long id, ModelMap model ) {
 				
 				service.excluir(id);
-				return "redirect:/tarefas/lista";
+				model.addAttribute("success", "Tarefa excluída");
+				//return "redirect:/tarefas/lista";
+				return lista(model);
 				
 			}
 

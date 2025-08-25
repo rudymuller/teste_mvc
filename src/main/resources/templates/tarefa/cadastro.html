@@ -10,12 +10,15 @@
 <link rel="stylesheet" type="text/css" media="all" href="../../../css/style.css"  />
 </head>
 <body>
-                
+
+<div th:replace="fragments/alert"></div>            
 <form th:action="${tarefa.id == null} ? @{/tarefas/salvar} : @{/tarefas/editar}" 
-	                  th:object="${tarefa}" method="POST">   
+	                  th:object="${tarefa}" method="POST">  
+	                  
 	
 <input type="hidden"  th:field="*{id}">   
-	
+
+<div th:replace="fragments/validacao :: validacao"></div>
 	            
   <div class="mb-3">
     <label for="exampleInputTarefa" class="form-label">Nome da Tarefa</label>
